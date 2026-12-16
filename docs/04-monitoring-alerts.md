@@ -53,19 +53,31 @@ The configuration is stored in `/etc/pve/notifications.cfg`. Secrets such as the
 
 ## 3. SMTP account
 
-Any mail provider with SMTP works. With Gmail:
+Any mail provider with SMTP works. We use **Mailtrap Email Testing** in the lab: a free test service that catches every email in a web inbox instead of delivering it, so no real mailbox or 2-Step Verification is needed.
 
-1. Turn on 2-Step Verification for the Google account.
-2. Create an app password at https://myaccount.google.com/apppasswords. Gmail does not accept the normal password over SMTP.
-3. Use server `smtp.gmail.com`, port `587`, the full Gmail address as user and the 16-character app password.
+1. Sign up at https://mailtrap.io.
+2. Open Email Testing > Inboxes > My Inbox > **SMTP** (Integration) and note host, port, username and password.
+3. In `.env` use those values with port `587` or `2525`. The username is a random code, not an email address, so also set `SMTP_FROM` (for example `proxmox@pve.lab.local`). `ALERT_EMAIL_TO` can be any address, Mailtrap catches all of them.
 
-Use a separate or student mail account if you can, not your main one.
+```
+SMTP_HOST=sandbox.smtp.mailtrap.io
+SMTP_PORT=2525
+SMTP_USER=<username from Mailtrap>
+SMTP_PASSWORD=<password from Mailtrap>
+ALERT_EMAIL_TO=team@example.com
+SMTP_FROM=proxmox@pve.lab.local
+```
+
+To get alerts in a real mailbox instead, use Gmail. It needs 2-Step Verification on the Google account, because Gmail only accepts an app password over SMTP:
+
+1. Create an app password at https://myaccount.google.com/apppasswords (it is not available for accounts without 2-Step Verification, and often not for school accounts).
+2. Use server `smtp.gmail.com`, port `587`, the full Gmail address as `SMTP_USER` and the 16 letters without spaces as `SMTP_PASSWORD`. `SMTP_FROM` can stay empty.
 
 ## 4. Set up email alerts
 
 The script reads the SMTP settings from `.env`. That file is in `.gitignore`, so the password never ends up in git.
 
-1. On Windows, copy `.env.example` to `.env` in the repository folder and fill in the `SMTP_...` lines and `ALERT_EMAIL_TO` (the address that gets the alerts).
+1. On Windows, copy `.env.example` to `.env` in the repository folder (`Copy-Item .env.example .env`, then `notepad .env`) and fill in the `SMTP_...` lines and `ALERT_EMAIL_TO` (the address that gets the alerts).
 2. Copy the script and the `.env` to the Proxmox host and protect the `.env`:
 
    ```
@@ -87,7 +99,7 @@ It creates the SMTP target `email-alerts` (port 465 uses `tls`, other ports `sta
 pvesh create /cluster/notifications/targets/email-alerts/test
 ```
 
-The test email should arrive within a minute. Check the spam folder too. Running the script again keeps the existing target and matcher and sends another test.
+The test email should arrive within a minute: in the Mailtrap inbox on the website, or with Gmail in the real inbox (check the spam folder too). Running the script again keeps the existing target and matcher and sends another test.
 
 In the GUI, Datacenter > Notifications now lists `email-alerts` next to the default `mail-to-root` target. The **Test** button there sends the same test email.
 

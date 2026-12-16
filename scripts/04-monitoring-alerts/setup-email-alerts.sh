@@ -22,6 +22,9 @@ port=$(get SMTP_PORT)
 user=$(get SMTP_USER)
 password=$(get SMTP_PASSWORD)
 mailto=$(get ALERT_EMAIL_TO)
+# Sender address. Defaults to the SMTP user, which is an email address with Gmail but not with Mailtrap.
+from=$(get SMTP_FROM)
+from=${from:-$user}
 
 for value in "$host" "$port" "$user" "$password" "$mailto"; do
   if [ -z "$value" ]; then
@@ -43,7 +46,7 @@ else
     --mode "$mode" \
     --username "$user" \
     --password "$password" \
-    --from-address "$user" \
+    --from-address "$from" \
     --mailto "$mailto" \
     --comment "IVCS lab email alerts"
   echo "Created SMTP target '$target' ($host:$port, $mode)."
