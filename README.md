@@ -20,13 +20,40 @@ We run Proxmox VE as a single nested VM inside VMware Workstation or VirtualBox 
 - Proxmox VE ISO from https://www.proxmox.com/en/downloads
 - An SMTP account for the alert emails in part 4
 
-## Repository layout
+## Project structure
+
+Planned layout. Files not built yet may still change name.
 
 ```
-scripts/       scripts for each part (one subfolder per part)
-docs/          setup notes and documentation
-presentation/  slides and material for the final presentation
+README.md
+.env.example                        fake values, copy to .env
+docs/
+  01-install-network-storage.md     install, network bridge, storage
+  02-vms-snapshots-templates.md     VMs, snapshots, clones, templates
+  03-lxc-containers.md              LXC containers
+  04-monitoring-alerts.md           graphs and email alerts
+  05-backups-automation.md          scheduled backups and scripts
+scripts/
+  01-install-network-storage/       01-update-repos.sh, 02-add-backup-storage.sh, check-host.sh
+  02-vms-snapshots-templates/       create-vm.sh, snapshot-demo.sh, template-and-clone.sh
+  03-lxc-containers/                create-container.sh
+  04-monitoring-alerts/             setup-email-alerts.sh
+  05-backups-automation/            create-backup-job.sh, status-report.sh
+presentation/                       slides for the final presentation
 ```
+
+## Roadmap
+
+Finished items are crossed off.
+
+- [x] ~~Repository skeleton: README, gitignore, env example, folders~~
+- [x] ~~Part 1: install guide and scripts for repositories, backup storage and a host check~~
+- [ ] Part 1: test the scripts on our lab host
+- [ ] Part 2: create a VM with `qm`, take and roll back snapshots, make a template and clone it
+- [ ] Part 3: download a container template and create an LXC container with `pct`
+- [ ] Part 4: show the monitoring graphs and set up SMTP email alerts
+- [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
+- [ ] Presentation slides
 
 ## Secrets
 
