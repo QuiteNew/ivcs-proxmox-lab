@@ -10,4 +10,4 @@ Shell scripts for each part of the project, run on the Proxmox host as root unle
 | `04-monitoring-alerts/` | Email notification setup and alert tests |
 | `05-backups-automation/` | Scheduled backups and `pvesh`/`qm` automation |
 
-Scripts read connection details from `.env` in the repository root (see `.env.example`).
+Scripts that connect to Proxmox from another machine read connection details from `.env` in the repository root (see `.env.example`).
