@@ -36,19 +36,23 @@ done
 # Port 465 uses TLS from the start, port 587 upgrades with STARTTLS.
 if [ "$port" = 465 ]; then mode=tls; else mode=starttls; fi
 
+settings=(
+  --server "$host"
+  --port "$port"
+  --mode "$mode"
+  --username "$user"
+  --password "$password"
+  --from-address "$from"
+  --mailto "$mailto"
+  --comment "IVCS lab email alerts"
+)
+
+# Create the target, or update it from .env when it already exists.
 if pvesh get "/cluster/notifications/endpoints/smtp/$target" >/dev/null 2>&1; then
-  echo "SMTP target '$target' already exists, keeping it."
+  pvesh set "/cluster/notifications/endpoints/smtp/$target" "${settings[@]}"
+  echo "Updated SMTP target '$target' ($host:$port, $mode)."
 else
-  pvesh create /cluster/notifications/endpoints/smtp \
-    --name "$target" \
-    --server "$host" \
-    --port "$port" \
-    --mode "$mode" \
-    --username "$user" \
-    --password "$password" \
-    --from-address "$from" \
-    --mailto "$mailto" \
-    --comment "IVCS lab email alerts"
+  pvesh create /cluster/notifications/endpoints/smtp --name "$target" "${settings[@]}"
   echo "Created SMTP target '$target' ($host:$port, $mode)."
 fi
 

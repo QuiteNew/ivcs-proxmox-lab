@@ -99,15 +99,24 @@ It creates the SMTP target `email-alerts` (port 465 uses `tls`, other ports `sta
 pvesh create /cluster/notifications/targets/email-alerts/test
 ```
 
-The test email should arrive within a minute: in the Mailtrap inbox on the website, or with Gmail in the real inbox (check the spam folder too). Running the script again keeps the existing target and matcher and sends another test.
+The test email should arrive within a minute: in the Mailtrap inbox on the website, or with Gmail in the real inbox (check the spam folder too). Running the script again updates the target with the values from `.env`, keeps the matcher and sends another test. So after fixing a typo in `.env`, copy it over again and rerun the script.
 
-In the GUI, Datacenter > Notifications now lists `email-alerts` next to the default `mail-to-root` target. The **Test** button there sends the same test email.
+In the GUI, Datacenter > Notifications now shows:
+
+| | Built-in | Ours |
+| --- | --- | --- |
+| Target | `mail-to-root` (sendmail, to root@pam's email address) | `email-alerts` (smtp) |
+| Matcher | `default-matcher` (routes all notifications to `mail-to-root`) | `email-alerts-matcher` (every notification to `email-alerts`) |
+
+Both matchers apply, so every event goes to both targets. `mail-to-root` sends with the host's own mail server, which mail providers usually reject or file as spam when it comes from a lab without a proper mail domain. That is why we add the SMTP target. The **Test** button on `email-alerts` sends the same test email as the script.
+
+Our test email arrived in Mailtrap from `Proxmox VE <proxmox@pve.lab.local>` with the subject "Test notification" and the text "This is a test of the notification target 'email-alerts'."
 
 Part 5 shows a real notification: a backup job emails its result.
 
 ## Troubleshooting
 
-- **No test email and an authentication error:** the SMTP user or password is wrong. For Gmail, use an app password, not the normal one.
+- **`535 Invalid credentials`:** the SMTP user or password is wrong. Copy them again with the copy buttons (a password copied while hidden as dots does not work), copy `.env` to the host again and rerun the script. For Gmail, use an app password, not the normal one.
 - **Connection errors:** check `SMTP_HOST` and `SMTP_PORT`. Port 587 with STARTTLS works with most providers.
 - **The test says OK but no mail arrives:** look in the spam folder. SMTP targets have no retry, so a message that failed is gone; run the script again.
 - **Change a setting later:** edit the target in Datacenter > Notifications, or delete it with `pvesh delete /cluster/notifications/endpoints/smtp/email-alerts` and run the script again.

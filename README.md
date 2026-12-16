@@ -53,7 +53,7 @@ Finished items are crossed off.
 - [x] ~~Part 3: guide and script to download a container template and create an LXC container with `pct`~~
 - [x] ~~Test part 3 on our lab host (Debian 13.6 container)~~
 - [x] ~~Part 4: guide for the monitoring graphs and a script that sets up SMTP email alerts~~
-- [ ] Test part 4 on our lab host
+- [x] ~~Test part 4 on our lab host (alerts through a Mailtrap sandbox)~~
 - [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
 - [ ] Presentation slides
 
