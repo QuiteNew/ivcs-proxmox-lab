@@ -54,7 +54,8 @@ Finished items are crossed off.
 - [x] ~~Test part 3 on our lab host (Debian 13.6 container)~~
 - [x] ~~Part 4: guide for the monitoring graphs and a script that sets up SMTP email alerts~~
 - [x] ~~Test part 4 on our lab host (alerts through a Mailtrap sandbox)~~
-- [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
+- [x] ~~Part 5: guide and scripts for a scheduled backup job, a restore, a `pvesh`/`qm`/`pct` status report and a read-only API token~~
+- [ ] Test part 5 on our lab host
 - [ ] Presentation slides
 
 ## Secrets
