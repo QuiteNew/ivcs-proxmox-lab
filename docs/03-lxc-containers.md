@@ -40,7 +40,7 @@ In the GUI the same list is under `local` > CT Templates > **Templates**. Downlo
 bash scripts/03-lxc-containers/create-container.sh
 ```
 
-The script picks the newest Debian 13 template, downloads it if needed, asks for a root password (at least 5 characters) and runs `pct create`:
+The script picks the newest Debian 13 template for the host's CPU type, downloads it if needed, asks twice for a root password (at least 5 characters) and runs `pct create`. The CPU type matters: the template list also has `arm64` templates for ARM machines, and those do not run on our `amd64` host.
 
 | Option | Value | Why |
 | --- | --- | --- |
@@ -84,6 +84,8 @@ time pct start 200
 
 The container is up again in a few seconds, compared with the tens of seconds a VM needs to boot. On 200 > Summary the memory graph shows how little RAM it uses.
 
+Our test run: `pct start` took 1.7 seconds (`real 0m1.722s`), the running container used 27 MB of its 512 MB, and inside it `uname -r` printed `7.0.14-34-pve`, the same as the host. The Alpine VM from part 2 runs its own kernel (`7.3.9-0-virt`).
+
 ## 5. Cleanup
 
 ```
@@ -96,5 +98,6 @@ pct destroy 200 --purge
 ## Troubleshooting
 
 - **"No Debian 13 template found":** run `pveam update` and check the output of `pveam available --section system`.
-- **The password is refused:** it needs at least 5 characters.
+- **The password is refused:** it needs at least 5 characters. The script asks again until it is long enough and typed the same twice.
+- **An `arm64` template was downloaded by mistake:** remove it with `pveam remove local:vztmpl/<file name>` (see `pveam list local`).
 - **`ip -br addr` shows no IPv4 address on eth0:** check that `vmbr0` works (part 1, `check-host.sh`) and that the VMware NAT DHCP service is running.

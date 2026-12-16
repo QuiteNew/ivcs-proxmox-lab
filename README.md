@@ -51,7 +51,7 @@ Finished items are crossed off.
 - [x] ~~Part 2: guide and scripts to create a VM with `qm`, take and roll back a snapshot, make a template and clone it~~
 - [x] ~~Test parts 1 and 2 on our lab host (Proxmox VE 9.3.1 in VMware Workstation, Alpine 3.25.1 VM)~~
 - [x] ~~Part 3: guide and script to download a container template and create an LXC container with `pct`~~
-- [ ] Test part 3 on our lab host
+- [x] ~~Test part 3 on our lab host (Debian 13.6 container)~~
 - [ ] Part 4: show the monitoring graphs and set up SMTP email alerts
 - [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
 - [ ] Presentation slides
