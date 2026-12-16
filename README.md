@@ -48,8 +48,8 @@ Finished items are crossed off.
 
 - [x] ~~Repository skeleton: README, gitignore, env example, folders~~
 - [x] ~~Part 1: install guide and scripts for repositories, backup storage and a host check~~
-- [ ] Part 1: test the scripts on our lab host
-- [ ] Part 2: create a VM with `qm`, take and roll back snapshots, make a template and clone it
+- [x] ~~Part 2: guide and scripts to create a VM with `qm`, take and roll back a snapshot, make a template and clone it~~
+- [ ] Test parts 1 and 2 on our lab host
 - [ ] Part 3: download a container template and create an LXC container with `pct`
 - [ ] Part 4: show the monitoring graphs and set up SMTP email alerts
 - [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
