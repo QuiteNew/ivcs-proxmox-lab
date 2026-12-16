@@ -31,6 +31,8 @@ Jobs are stored in `/etc/pve/jobs.cfg` and started by the `pvescheduler` service
 
 Running the script again keeps the job and makes another backup. With `keep-last=3`, the fourth run deletes the oldest backup.
 
+Our test run: container 200 was stopped, so `vzdump` switched to `stop` mode by itself (snapshot mode is only used for running guests). It packed 651 MiB into a 193 MiB `.tar.zst` file in 52 seconds, and the email "vzdump backup status (pve.lab.local): backup successful" arrived in Mailtrap with a table and the full log. Restoring it as container 201 worked and booted the same Debian.
+
 ## 2. Backup email
 
 The backup's result is a notification: `info` when it worked, `error` when it failed. The matcher from part 4 sends it to `email-alerts`, so a mail about the backup of container 200 shows up in the Mailtrap sandbox a minute after the backup.
@@ -59,7 +61,7 @@ pct destroy 201 --purge
 bash scripts/05-backups-automation/status-report.sh
 ```
 
-The script prints the Proxmox version, `qm list`, `pct list`, all guests with their CPU, memory and disk use (`pvesh get /cluster/resources --type vm`), `pvesm status`, the backup jobs (`pvesh get /cluster/backup`) and the last five backup tasks.
+The script prints the Proxmox version, `qm list`, `pct list`, `pvesm status`, the backup jobs (`pvesh get /cluster/backup --output-format yaml`, because the default table is too wide for a terminal) and the backups on the `backup` storage. For CPU, memory and disk use of every guest run `pvesh get /cluster/resources --type vm` in a wide window.
 
 `pvesh` calls the Proxmox REST API directly on the host, as root, without logging in. `pvesh get` reads, `create`, `set` and `delete` change things. The same paths work over HTTPS from other machines with an API token.
 
@@ -85,10 +87,21 @@ PVE_TOKEN_SECRET=<value>
 Then, in PowerShell on Windows in the repository folder, call the API with the token:
 
 ```
-$e = Get-Content .env | Where-Object { $_ -match '^PVE_[A-Z_]+=' } | Out-String | ConvertFrom-StringData
+$e = @{}; Get-Content .env | Where-Object { $_ -match '^PVE_[A-Z_]+=' } | ForEach-Object { $k, $v = $_ -split '=', 2; $e[$k] = $v }
 $auth = "Authorization: PVEAPIToken=$($e.PVE_TOKEN_ID)=$($e.PVE_TOKEN_SECRET)"
 $json = curl.exe -sk -H $auth "https://$($e.PVE_HOST):8006/api2/json/cluster/resources?type=vm"
 ($json | ConvertFrom-Json).data | Format-Table vmid, name, type, status
+```
+
+Our test printed:
+
+```
+vmid name         type status
+---- ----         ---- ------
+ 100 demo-vm      qemu stopped
+ 101 linked-clone qemu stopped
+ 102 full-clone   qemu stopped
+ 200 demo-ct      lxc  stopped
 ```
 
 It lists the same guests as `qm list` and `pct list`, read over the network. The header has the form the docs give, `PVEAPIToken=USER@REALM!TOKENID=UUID`. `-k` skips the certificate check because the lab uses Proxmox's self-signed certificate; do not do that against a real server.

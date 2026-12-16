@@ -55,7 +55,7 @@ Finished items are crossed off.
 - [x] ~~Part 4: guide for the monitoring graphs and a script that sets up SMTP email alerts~~
 - [x] ~~Test part 4 on our lab host (alerts through a Mailtrap sandbox)~~
 - [x] ~~Part 5: guide and scripts for a scheduled backup job, a restore, a `pvesh`/`qm`/`pct` status report and a read-only API token~~
-- [ ] Test part 5 on our lab host
+- [x] ~~Test part 5 on our lab host (backup with email, restore, status report, API call from Windows)~~
 - [ ] Presentation slides
 
 ## Secrets

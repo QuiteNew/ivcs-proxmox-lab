@@ -4,8 +4,6 @@
 # Source: https://pve.proxmox.com/pve-docs/pvesh.1.html
 set -euo pipefail
 
-node=$(hostname)
-
 echo "== Proxmox version"
 pveversion
 
@@ -18,17 +16,14 @@ echo "== Containers (pct list)"
 pct list
 
 echo
-echo "== All guests with CPU, memory and disk use (pvesh)"
-pvesh get /cluster/resources --type vm
-
-echo
 echo "== Storage"
 pvesm status
 
+# The pvesh table is too wide for a normal terminal, so this uses the list (yaml) format.
 echo
-echo "== Backup jobs"
-pvesh get /cluster/backup
+echo "== Backup jobs (pvesh)"
+pvesh get /cluster/backup --output-format yaml
 
 echo
-echo "== Last 5 backup tasks"
-pvesh get "/nodes/$node/tasks" --typefilter vzdump --limit 5
+echo "== Backups on storage 'backup' (the date is in the file name)"
+pvesm list backup
