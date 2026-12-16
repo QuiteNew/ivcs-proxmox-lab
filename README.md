@@ -49,7 +49,7 @@ Finished items are crossed off.
 - [x] ~~Repository skeleton: README, gitignore, env example, folders~~
 - [x] ~~Part 1: install guide and scripts for repositories, backup storage and a host check~~
 - [x] ~~Part 2: guide and scripts to create a VM with `qm`, take and roll back a snapshot, make a template and clone it~~
-- [ ] Test parts 1 and 2 on our lab host
+- [x] ~~Test parts 1 and 2 on our lab host (Proxmox VE 9.3.1 in VMware Workstation, Alpine 3.25.1 VM)~~
 - [ ] Part 3: download a container template and create an LXC container with `pct`
 - [ ] Part 4: show the monitoring graphs and set up SMTP email alerts
 - [ ] Part 5: scheduled backup job and a `pvesh` status script that uses the API token
